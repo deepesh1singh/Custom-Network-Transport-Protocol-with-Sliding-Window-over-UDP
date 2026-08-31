@@ -1,0 +1,563 @@
+CS39006 Networks Laboratory - Assignment 4 (KTP / KSocket)
+Name: Deepesh
+Roll number: 22CS30020
+
+================================================================================
+1. AVERAGE TRANSMISSIONS PER MESSAGE vs. p  (required table)
+================================================================================
+
+Methodology:
+  - T (retransmission timeout) fixed at 5 seconds throughout, as required.
+  - For each p, ksocket.h's #define P was set to that value, the whole
+    project was rebuilt (make clean && make), and one full file transfer
+    was run from a completely clean state (no stale shared memory, no
+    stale processes, no stale control socket).
+  - The SAME file was used for every p value: a 20480-byte (20 KiB)
+    file of random bytes, i.e. exactly 40 messages of 512 bytes each.
+    A smaller-than-"real" file was used deliberately to keep the total
+    sweep time (10 full runs, some needing 1-2 minutes each at high p)
+    tractable, while still being large enough (40 messages) that the
+    per-run average is a meaningful sample rather than 2-3 data points.
+  - "avg transmissions per message" = (total DATA packets actually
+    sent on the wire, including every retransmission) / (number of
+    distinct messages the file was split into, i.e. 40). This is
+    exactly total_data_sent / 40 as reported by user1's own STATS line,
+    which is computed inside the library from total_data_sent (every
+    sendto() of a DATA packet, incremented in both the "send new
+    message" and "retransmit on timeout" code paths of sender_thread())
+    divided by the number of k_sendto() calls the application made.
+  - After every run, the received file was compared byte-for-byte
+    (cmp) against the original before the data point was accepted.
+    All 10 runs below produced a byte-identical file.
+
+    p      avg transmissions/message   total DATA packets sent   retransmissions
+    ----   --------------------------  -----------------------  ---------------
+    0.05   1.1250                      45                        5
+    0.10   1.2250                      49                        9
+    0.15   1.4000                      56                        16
+    0.20   1.6000                      64                        24
+    0.25   1.6500                      66                        26
+    0.30   2.1750                      87                        47
+    0.35   2.4750                      99                        59
+    0.40   2.3750                      95                        55
+    0.45   3.7500                      150                       110
+    0.50   3.3750                      135                       95
+
+Observations:
+  - The values increase with p overall, as expected: at p=0.05, roughly
+    1 in 20 receptions is dropped, so most messages need no
+    retransmission at all (measured average close to the theoretical
+    1/(1-p) = 1.053 for the DATA-only-loss case, though ACKs can be
+    dropped too, which pushes the real number a bit higher). At
+    p=0.5, roughly half of all receptions are dropped (this applies
+    independently to every DATA packet AND every ACK packet, since
+    dropMessage() is called on every received packet in thread R
+    regardless of type), so most messages need several retransmission
+    rounds.
+  - The curve is NOT perfectly monotonic (0.40 is slightly below 0.35,
+    and 0.50 is below 0.45). This is expected sampling noise, not a
+    bug: each data point is a SINGLE run of 40 messages, and
+    dropMessage() is a per-packet Bernoulli trial, so with only 40
+    trials per run the variance at a fixed p is genuinely large,
+    especially once p is high enough that a single unlucky streak of
+    drops on one message's retransmissions dominates the average (e.g.
+    one message needing 6 retransmissions instead of 2 shifts a
+    40-message average by 0.1 all on its own). Averaging over many
+    repeated runs per p would smooth this out; a single run per p
+    (as specified) will not.
+  - The retransmission timeout drain also had to be widened during
+    this sweep: at p=0.35 the first attempt (with a 60-second bound on
+    how long user1 waits for outstanding messages to be acknowledged
+    before closing) genuinely timed out with 2 of 40 messages still
+    unacknowledged, truncating the received file. This was not a
+    hang or a protocol bug; it was the drain bound being calibrated
+    for lower-loss testing and turning out to be too tight for p as
+    high as 0.35-0.5, where a message can need several full T=5s
+    retransmission rounds. The bound was raised to 180 seconds (see
+    section 4, "k_close() called before all data is acknowledged")
+    and the p=0.35 point was re-run cleanly afterwards. This is worth
+    recording here because it is exactly the kind of effect the T
+    parameter (mentioned in the assignment as "extremely important")
+    has on end-to-end behaviour: at fixed p, a larger T means fewer,
+    later retransmissions, which changes both the transmissions/message
+    figure and how long any fixed-timeout "wait for completion" logic
+    needs to allow for.
+
+
+================================================================================
+2. HOW TO REPRODUCE THE TABLE ABOVE
+================================================================================
+  1. For each row: edit ksocket.h, change the line
+         #define P 0.1
+     to the desired value (e.g. #define P 0.05), save.
+  2. make clean && make
+  3. Ensure no stale instance is running and no stale shared memory
+     segment exists (see README.md's Troubleshooting section for the
+     exact ipcs/ipcrm commands -- this matters, because initksocket
+     will refuse to double-initialize a live segment).
+  4. Start ./initksocket, then ./user2 <args>, then ./user1 <args>
+     against the SAME test file used for every other row.
+  5. Wait for user1 to print "All messages acknowledged after Xs" and
+     its STATS line (avg_transmissions_per_message is printed
+     directly). Wait for user2 to print "Total bytes received" and
+     exit on its own (idle timeout).
+  6. cmp the two files before recording the row.
+  7. Repeat for the next p value. Restore #define P 0.1 (the shipped
+     default) when done, and make clean && make once more.
+
+
+================================================================================
+3. DATA STRUCTURES (ksocket.h)
+================================================================================
+
+KTPHeader (packed, sent on the wire, prefixed to every UDP datagram):
+    type      1 byte   DATA_MSG or ACK_MSG
+    seq_num   1 byte   sequence number this packet concerns (8-bit
+                        space, wraps at 256; sender starts at 1 as
+                        required by the spec)
+    rwnd      1 byte   piggybacked receiver window size, valid on
+                        ACK_MSG only
+    msg_len   2 bytes  true payload length in bytes for this specific
+                        datagram (<= MSG_SIZE). Only DATA packets carry
+                        a real payload; this is what lets the final,
+                        short message of a file be sent/stored/reported
+                        as its real length instead of always being
+                        padded out to a full 512 bytes (see section 4,
+                        "Zero-padding corrupts files whose size is not
+                        a multiple of 512 bytes", for why this field
+                        exists and how it is used end-to-end).
+
+Window (used for both swnd and the receiver-side accounting):
+    size                uint8_t              window size, in messages
+    num_msgs            uint8_t              messages currently tracked
+    seq_nums[10]        uint8_t[]            sequence numbers, in FIFO
+                                              order starting from index 0
+                                              (index 0 is always the
+                                              oldest unacknowledged
+                                              message -- this matters
+                                              for the timeout check,
+                                              which only ever looks at
+                                              send_times[0])
+    send_times[10]      time_t[]             send/retransmit timestamp
+                                              per tracked message, same
+                                              index correspondence as
+                                              seq_nums[]
+
+KTPSocket (one entry per KTP socket slot; the shared-memory array
+of MAX_KTP_SOCKETS=10 of these IS the "SM" shared memory chunk the
+assignment describes):
+    is_free              int                 1 = slot free, 0 = allocated
+    is_initialized       int                 1 once k_bind() has
+                                              completed successfully
+    pid                  pid_t               owning application
+                                              process's PID, used by the
+                                              garbage collector to detect
+                                              a crashed/exited owner
+    udp_sock             int                 the real UDP socket file
+                                              descriptor for this KTP
+                                              socket. Valid ONLY inside
+                                              the initksocket process --
+                                              never read or used from
+                                              the application process,
+                                              because a raw fd number is
+                                              meaningless across process
+                                              boundaries unless it was
+                                              obtained via SCM_RIGHTS or
+                                              equivalent (see section 4,
+                                              "Cross-process file
+                                              descriptor confusion", for
+                                              the bug this field's
+                                              handling used to cause and
+                                              how the control-channel
+                                              design avoids it)
+    src_addr / dst_addr  sockaddr_in         local (bound) and remote
+                                              (peer) addresses for this
+                                              KTP socket
+    send_buffer          char[64][512]       sender-side FIFO ring:
+                                              application messages
+                                              written by k_sendto() but
+                                              not yet fully acknowledged.
+                                              Sized larger (64) than
+                                              swnd's cap (10) so an
+                                              application can queue well
+                                              ahead of what the window
+                                              currently allows to be
+                                              in flight
+    send_len[64]         int[]               true length (<=512) of
+                                              each buffered message,
+                                              recorded by k_sendto() at
+                                              write time. Companion to
+                                              recv_len[] below
+    send_buffer_count    int                 messages currently queued
+                                              (written, not yet
+                                              ack-freed)
+    send_write_idx       int                 next free slot for
+                                              k_sendto() to write into
+    send_read_idx        int                 oldest not-yet-fully-
+                                              drained slot; advances
+                                              only when an ACK confirms
+                                              that message's delivery
+    recv_buffer          char[10][512]       receiver-side ring of
+                                              in-order messages that
+                                              have been delivered but
+                                              not yet read by the
+                                              application via
+                                              k_recvfrom(). Size 10
+                                              matches rwnd's capacity
+                                              (the spec's "receiver
+                                              side message buffer of
+                                              size equivalent to 10
+                                              messages")
+    recv_len[10]         int[]               true length (<=512) of
+                                              each buffered in-order
+                                              message
+    recv_buffer_count /
+    recv_read_idx /
+    recv_write_idx       int                 ring-buffer bookkeeping
+                                              for recv_buffer, same
+                                              pattern as the send side
+    ooo_buffer           char[10][512]       out-of-order holding area:
+                                              messages received ahead of
+                                              the next expected sequence
+                                              number, kept (per spec) so
+                                              they don't have to be
+                                              re-sent once the gap is
+                                              filled
+    ooo_seq[10]          uint8_t[]           sequence number stored in
+                                              each ooo_buffer slot
+    ooo_valid[10]        int[]               1 if that ooo_buffer slot
+                                              currently holds a message
+    ooo_len[10]          int[]               true length of each
+                                              buffered out-of-order
+                                              message
+    last_in_order_seq    uint8_t             last sequence number
+                                              delivered in-order
+                                              (receiver side)
+    last_sent_seq        uint8_t             last sequence number handed
+                                              to the network (sender side)
+    last_ack_rwnd        uint8_t             rwnd value piggybacked on
+                                              the most recent ACK sent;
+                                              reused when resending a
+                                              duplicate ACK for
+                                              nospace-recovery
+    swnd                 Window              sender window: which
+                                              messages are currently
+                                              in flight and unacknowledged
+    rwnd                 Window              receiver-side window
+                                              bookkeeping
+    nospace_flag         int                 per spec: set when the
+                                              receive buffer is full
+                                              (rwnd would be 0), so that
+                                              once space frees up again
+                                              the receiver knows to send
+                                              a duplicate ACK with the
+                                              updated rwnd rather than
+                                              silently waiting for the
+                                              sender's own timeout
+    last_nospace_ack_time time_t             throttles how often that
+                                              recovery ACK is re-sent, so
+                                              it fires at roughly one
+                                              per T/2 rather than once
+                                              per select() wakeup (which
+                                              is data-driven, not a
+                                              fixed-rate clock)
+    total_data_sent,
+    total_data_acked,
+    total_retransmissions,
+    total_dup_acks_sent,
+    total_ooo_buffered,
+    total_duplicates_dropped
+                          unsigned long      running counters used to
+                                              compute the "average
+                                              transmissions per message"
+                                              figure and to report other
+                                              transmission-efficiency
+                                              stats via k_get_stats()
+    closing               int                1 while k_close() is
+                                              tearing this slot down;
+                                              blocks new k_sendto()/
+                                              k_recvfrom() calls on it
+    lock                  pthread_mutex_t    protects this entire
+                                              KTPSocket entry; shared
+                                              across the owning
+                                              application process AND
+                                              initksocket, since the
+                                              struct itself lives in
+                                              SysV shared memory
+                                              (PTHREAD_PROCESS_SHARED)
+
+CtrlRequest / CtrlResponse: small structs exchanged only over the
+local UNIX domain control socket (/tmp/ktp_control.sock, never over
+the network) so that k_socket()/k_bind() in the application process
+can ask initksocket -- which actually owns the UDP socket fd -- to
+create or bind it on their behalf. See section 4, "Cross-process file
+descriptor confusion", for why this indirection exists at all instead
+of the application process creating the UDP socket directly.
+
+
+================================================================================
+4. FUNCTIONS
+================================================================================
+
+--- Public API (ksocket.c, linked as libksocket.a) ---
+
+int k_socket(int domain, int type, int protocol)
+    Finds a free slot in shared memory, reserves it (is_free = 0), and
+    asks initksocket (over the control channel) to actually create the
+    UDP socket for that slot. Returns the slot index (used as the "KTP
+    socket descriptor" everywhere else in the API) or -1 on error.
+
+int k_bind(int sockfd, const char* src_ip, int src_port,
+           const char* dst_ip, int dst_port)
+    Records the local and remote addresses for this KTP socket and asks
+    initksocket to bind the underlying UDP socket to src_ip:src_port.
+    dst_ip:dst_port is where k_sendto() will address outgoing packets
+    and is also used by the receiver to identify which slot an incoming
+    packet belongs to.
+
+ssize_t k_sendto(int sockfd, const void *buf, size_t len, int flags)
+    Copies up to MSG_SIZE (512) bytes from buf into the next free slot
+    of send_buffer (zero-padded internally, but the true length is
+    separately recorded in send_len[] -- see section 1's msg_len entry
+    and the "Zero-padding" bug below), appended in FIFO order. Does NOT
+    itself talk to the network; sender_thread() in initksocket is what
+    actually transmits and retransmits from this buffer.
+
+ssize_t k_recvfrom(int sockfd, void *buf, size_t len, int flags)
+    If recv_buffer_count > 0, copies the oldest buffered in-order
+    message into buf (up to len bytes, but never more than that
+    message's true recorded length in recv_len[]) and advances
+    recv_read_idx. Returns 0 (not -1/EAGAIN) if the buffer is
+    currently empty, so the calling application can poll it.
+
+int k_close(int sockfd)
+    Marks the slot closing = 1. The garbage collector process is
+    responsible for actually tearing the slot down (freeing it,
+    resetting is_free = 1) shortly afterwards. IMPORTANT: this does
+    NOT wait for outstanding sent-but-unacknowledged messages to be
+    delivered first -- see "k_close() called before all data is
+    acknowledged" below for why this matters and what the caller
+    needs to do about it.
+
+int dropMessage(float p)
+    Generates one uniform random number in [0,1). Returns 1 (drop) if
+    it is < p, else 0. Called from receiver_thread() on every single
+    packet actually received via recvfrom() on the UDP socket --
+    before any type-specific processing -- for both DATA and ACK
+    packets, exactly as the spec requires. Left in the code
+    unconditionally, as instructed ("do NOT remove these calls from
+    your code before you submit").
+
+int k_get_stats(int sockfd, KTPStats* out)
+    [Feature, beyond the five required functions] Copies out the six
+    running counters listed in section 3 for the given socket, so an
+    application (or this sweep's measurements) can read transmission
+    statistics without scraping log files.
+
+int k_pending(int sockfd)
+    [Feature, beyond the five required functions] Returns
+    send_buffer_count for the given socket: how many application
+    messages are still queued and/or in-flight-unacknowledged. Exists
+    specifically so an application can wait for this to reach 0 before
+    calling k_close() -- see "k_close() called before all data is
+    acknowledged" below.
+
+--- initksocket.c (the daemon) ---
+
+main()
+    Initializes shared memory, starts the control-channel thread, the
+    receiver thread (R), and the sender thread (S), forks the garbage
+    collector as a separate process, and waits.
+
+control_thread()
+    Services CTRL_REQ_CREATE and CTRL_REQ_BIND requests from
+    application processes' k_socket()/k_bind() calls, over the UNIX
+    domain socket at KTP_CONTROL_SOCK_PATH. This is the only place a
+    real UDP socket() call happens for a KTP socket, and the fd it
+    returns is stored directly into shared_memory[slot].udp_sock,
+    which is only ever read back inside this same process (see
+    "Cross-process file descriptor confusion" below).
+
+receiver_thread() ("thread R")
+    Runs a select() loop over every active KTP socket's underlying UDP
+    fd. On each readable fd, calls recvfrom(), then dropMessage() (see
+    above) before doing anything else with the packet. For a surviving
+    DATA packet: if it is the next expected in-order sequence number,
+    delivers it straight into recv_buffer (draining any now-contiguous
+    messages waiting in the out-of-order buffer immediately
+    afterwards) and sends an ACK; if it is ahead of what's expected,
+    buffers it in ooo_buffer without sending an ACK (per spec); if it
+    is a duplicate of something already delivered, drops it and
+    resends an ACK for the current last_in_order_seq (this recovers
+    from a lost ACK without waiting for the sender's timeout). For a
+    surviving ACK packet: advances swnd according to the acknowledged
+    sequence number and updates the window size from the piggybacked
+    rwnd.
+
+sender_thread() ("thread S")
+    Runs a periodic loop over every active KTP socket. For each: if
+    swnd has room and there are unsent messages in send_buffer, sends
+    the next one (setting KTPHeader.msg_len to that message's true
+    recorded length -- send_len[] -- rather than always MSG_SIZE, so
+    the wire datagram is exactly header + real bytes long); if the
+    oldest in-flight message in swnd has been waiting longer than T
+    seconds without an ACK, retransmits every message currently in
+    swnd (per spec: "retransmits all the messages from the swnd").
+
+garbage_collector()
+    A separate forked process (not a thread) that periodically scans
+    every slot and reclaims ones where closing=1 (an explicit k_close())
+    or where the owning pid no longer exists (a crashed or killed
+    application, detected via kill(pid, 0)). See "Double cleanup on
+    shutdown" below for a bug that used to affect this process.
+
+cleanup_handler(int signo)
+    Installed for SIGINT/SIGTERM on the main process. Stops the three
+    threads, terminates the garbage-collector child, detaches and
+    removes the shared memory segment, and removes the control socket
+    file, so a Ctrl-C leaves no stale state behind for the next run.
+
+
+================================================================================
+5. BUGS FOUND IN THE PRE-EXISTING CODE, AND HOW THEY WERE FIXED
+================================================================================
+This section exists because the comments throughout ksocket.c,
+ksocket.h, and initksocket.c reference "documentation.txt" and
+"run_experiment.sh" for further detail on several fixes; this is that
+detail. (run_experiment.sh does not exist as a separate file -- the
+sweep procedure it would have contained is documented in section 2
+above instead.)
+
+5.1  k_socket() self-deadlock (CRITICAL -- this made the whole demo
+     fail on every run before it was fixed)
+     k_socket() locked shared_memory[i].lock and held it across the
+     entire control-channel round trip to initksocket (the
+     send_ctrl_request() call). But control_thread(), in order to
+     service that exact request and send back a response, must itself
+     lock that same shared_memory[i].lock. So: the application thread
+     is blocked waiting for a reply while holding the lock the
+     control thread needs in order to produce that reply, and the
+     control thread is blocked waiting for a lock the application
+     thread will not release until it gets a reply. Neither side can
+     ever make progress. This is not a rare race -- it happens on
+     literally the first k_socket() call any process makes, which is
+     exactly why every committed log in the original zip showed
+     user1/user2 failing immediately with "k_socket: failed to create
+     UDP socket via initksocket control channel" / EIO.
+     Fix: release the lock before the control-channel round trip
+     (is_free is already set to 0 by that point, which is sufficient
+     on its own to stop any other k_socket() call from claiming the
+     same slot), matching the pattern k_bind() already used
+     correctly. Re-acquire the lock only afterwards, briefly, to roll
+     back is_free if the request failed.
+
+5.2  k_close() called before all data is acknowledged (data loss)
+     The sender application (user1.c) called k_close() immediately
+     after its last k_sendto() returned, following a fixed sleep(3).
+     But k_sendto() only means a message was queued, not delivered --
+     and k_close() causes the garbage collector to reclaim the slot
+     (destroying swnd and all retransmission state for it) shortly
+     afterwards. If any message from the last swnd's worth of traffic
+     was still unacknowledged when the fixed sleep ended -- entirely
+     possible, since a single dropped packet needs up to T=5s to be
+     retransmitted, and a dropped retransmission needs a second full
+     T-second cycle -- it is lost permanently, silently truncating the
+     received file even though every layer reports a fully successful
+     transfer. This was reproduced directly during development: with
+     T=5, p=0.1, a 102400-byte file arrived as only 72704 bytes.
+     Fix: added k_pending(sockfd), which reports send_buffer_count
+     (how many messages are queued and/or in-flight-unacknowledged).
+     user1.c now polls this in a loop, printing progress, and only
+     calls k_close() once it reports 0 -- bounded by a generous
+     timeout (180 seconds; see section 1's "Observations" for why 60
+     seconds, the first value tried, was not enough at higher p) so a
+     truly dead link doesn't hang the sender forever.
+
+5.3  Zero-padding corrupts files whose size is not a multiple of 512
+     bytes
+     Every message was sent on the wire as a full 512-byte datagram
+     (zero-padded if the real data was shorter), and k_recvfrom()
+     always reported exactly 512 bytes to the caller regardless of
+     how much of that was genuine file data. Any file whose length
+     isn't an exact multiple of 512 has a shorter final chunk; the
+     receiving application (user2.c) wrote every chunk it received
+     verbatim, so the output file came out padded with trailing zero
+     bytes -- wrong file length, and wrong content for any format
+     sensitive to trailing bytes -- despite the transfer being
+     reported as fully successful. Reproduced directly: a 50000-byte
+     test file (50000 = 97*512 + 336) was received as 50176 bytes
+     before the fix.
+     Fix: added send_len[]/recv_len[] to track the true length of
+     each message on both sides, set KTPHeader.msg_len to the real
+     length, and changed sender_thread() to put only header+real-bytes
+     on the wire (not a full padded 512-byte payload). k_recvfrom()
+     now returns the true recorded length. Verified afterwards with
+     the same 50000-byte file: received exactly 50000 bytes, cmp and
+     md5sum both confirmed a byte-for-byte match against the original.
+
+5.4  Double cleanup on shutdown
+     garbage_collector() runs in a process forked from main(), after
+     main() has already installed SIGINT/SIGTERM handlers -- and
+     fork() duplicates signal handlers along with everything else. So
+     a single signal delivered to the process group (Ctrl-C in a
+     terminal, or `timeout` sending SIGTERM) triggered cleanup_handler()
+     in BOTH the parent and this child at once, and both raced to
+     shmdt/shmctl(IPC_RMID) the same shared memory segment and
+     pthread_mutex_destroy the same mutexes -- undefined behaviour,
+     visible directly in the original zip's own committed
+     initksocket.log as every "Cleanup signal received" / "KTP Socket
+     Service terminated" line appearing exactly twice.
+     Fix: the forked child resets SIGINT/SIGTERM to their default
+     disposition immediately after fork(), before doing anything else,
+     so only the parent ever runs cleanup_handler(). The parent's
+     cleanup_handler() now explicitly kill()s and waitpid()s the child
+     as part of shutdown, so it doesn't linger as an orphan or race
+     the parent's teardown of resources it doesn't own.
+
+5.5  Cross-process file descriptor confusion (design note, already
+     avoided by the control-channel architecture, recorded here
+     because ksocket.h's udp_sock field comment references it)
+     A file descriptor is only meaningful within the process that
+     opened it (or one that received it via SCM_RIGHTS / explicit
+     passing) -- the same integer in a different process may refer to
+     a completely different file or nothing at all. Storing a UDP
+     socket fd in shared memory and reading it back from the
+     application process's own address space would silently do the
+     wrong thing (or fail) unless the fd had been passed to that
+     process specifically. This implementation avoids the problem
+     entirely by having initksocket be the only process that ever
+     calls socket()/bind()/sendto()/recvfrom() on the real UDP socket;
+     the application process only ever talks to initksocket indirectly,
+     through the shared-memory message buffers and the small
+     control-channel request/response protocol.
+
+5.6  Miscellaneous hygiene fixes (not correctness bugs, but worth
+     recording)
+     - Every source file (ksocket.c, ksocket.h, initksocket.c,
+       user1.c, user2.c, the Makefile, README.md) had Windows-style
+       CRLF line endings; converted to plain LF for portability (a
+       CRLF Makefile in particular risks breaking tab-sensitive
+       parsing on stricter `make` implementations).
+     - run_demo.sh had a missing newline that merged an echo and a
+       pkill onto a single line, so the pkill was silently swallowed
+       as a literal string argument to echo and never actually ran --
+       meaning stale processes from a previous run were not cleaned
+       up, which is a second, independent way to reproduce a "control
+       channel" failure. Fixed, and the script was also rewritten to
+       verify (via ipcs) that initksocket's shared memory segment
+       genuinely exists before starting user1/user2, rather than just
+       assuming the daemon came up correctly.
+     - user1.c and user2.c did not flush or line-buffer stdout, so
+       when output was redirected to a log file (as it always is when
+       run via run_demo.sh or the Makefile's run-test target), printf
+       output sat in glibc's internal fully-buffered-mode buffer and
+       was never written until the buffer filled, an explicit fflush()
+       happened to be called, or the process exited normally -- so a
+       hang or a kill mid-run left the log file looking empty even
+       though several lines had logically already been printed. Both
+       programs now call setvbuf(stdout, NULL, _IOLBF, 0) at the very
+       start of main(), so every completed line is flushed
+       immediately regardless of redirection.
+     - Removed leftover ad-hoc debug logging (a "DEBUG EXCLUDED"
+       message in receiver_thread()'s per-socket scan) that was added
+       while diagnosing 5.1 above and did not belong in the final code.

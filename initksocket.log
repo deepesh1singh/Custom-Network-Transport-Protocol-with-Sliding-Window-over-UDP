@@ -1,0 +1,745 @@
+[2026-08-30 15:02:13] KTP Socket Service Initializing...
+[2026-08-30 15:02:13] Shared Memory Initialized
+[2026-08-30 15:02:13] Control Channel Thread Started
+[2026-08-30 15:02:13] Receiver Thread (R) Started
+[2026-08-30 15:02:13] Sender Thread (S) Started
+[2026-08-30 15:02:13] Waiting for connections...
+[2026-08-30 15:02:13] Garbage Collector Started
+[2026-08-30 15:02:15] Control: created UDP socket for slot 0 (fd=5, owned by initksocket)
+[2026-08-30 15:02:15] Control: bound slot 0's UDP socket to 127.0.0.1:8002
+[2026-08-30 15:02:18] Control: created UDP socket for slot 1 (fd=6, owned by initksocket)
+[2026-08-30 15:02:18] Control: bound slot 1's UDP socket to 127.0.0.1:8001
+[2026-08-30 15:02:21] Socket 1: sent new DATA seq=1
+[2026-08-30 15:02:21] Socket 1: sent new DATA seq=2
+[2026-08-30 15:02:21] Socket 1: sent new DATA seq=3
+[2026-08-30 15:02:21] Socket 1: sent new DATA seq=4
+[2026-08-30 15:02:21] Socket 1: sent new DATA seq=5
+[2026-08-30 15:02:21] Socket 1: sent new DATA seq=6
+[2026-08-30 15:02:21] Socket 1: sent new DATA seq=7
+[2026-08-30 15:02:21] Socket 1: sent new DATA seq=8
+[2026-08-30 15:02:21] Socket 1: sent new DATA seq=9
+[2026-08-30 15:02:21] Socket 1: sent new DATA seq=10
+[2026-08-30 15:02:21] Socket 0: delivered DATA seq=1 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:21] Socket 0: delivered DATA seq=2 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:21] Socket 1: received ACK up to seq=1, rwnd=9
+[2026-08-30 15:02:21] Socket 0: delivered DATA seq=3 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:21] Socket 1: received ACK up to seq=2, rwnd=8
+[2026-08-30 15:02:21] Socket 0: delivered DATA seq=4 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:21] Socket 1: received ACK up to seq=3, rwnd=7
+[2026-08-30 15:02:21] Socket 0: delivered DATA seq=5 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:21] Socket 1: received ACK up to seq=4, rwnd=6
+[2026-08-30 15:02:21] Socket 0: delivered DATA seq=6 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:21] Socket 1: received ACK up to seq=5, rwnd=5
+[2026-08-30 15:02:21] Socket 0: delivered DATA seq=7 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:21] Socket 1: received ACK up to seq=6, rwnd=4
+[2026-08-30 15:02:21] Socket 0: delivered DATA seq=8 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:21] Socket 1: received ACK up to seq=7, rwnd=3
+[2026-08-30 15:02:21] Socket 0: delivered DATA seq=9 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:21] Socket 1: received ACK up to seq=8, rwnd=2
+[2026-08-30 15:02:21] Socket 0: delivered DATA seq=10 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:21] Socket 1: received ACK up to seq=9, rwnd=1
+[2026-08-30 15:02:21] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=0)
+[2026-08-30 15:02:21] Socket 1: received ACK up to seq=10, rwnd=0
+[2026-08-30 15:02:21] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:21] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:21] Socket 1: received ACK up to seq=10, rwnd=10
+[2026-08-30 15:02:22] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:22] Socket 1: received ACK up to seq=10, rwnd=10
+[2026-08-30 15:02:23] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=10, rwnd=10
+[2026-08-30 15:02:23] Socket 1: sent new DATA seq=11
+[2026-08-30 15:02:23] Socket 1: sent new DATA seq=12
+[2026-08-30 15:02:23] Socket 1: sent new DATA seq=13
+[2026-08-30 15:02:23] Socket 1: sent new DATA seq=14
+[2026-08-30 15:02:23] Socket 1: sent new DATA seq=15
+[2026-08-30 15:02:23] Socket 1: sent new DATA seq=16
+[2026-08-30 15:02:23] Socket 1: sent new DATA seq=17
+[2026-08-30 15:02:23] Socket 1: sent new DATA seq=18
+[2026-08-30 15:02:23] Socket 1: sent new DATA seq=19
+[2026-08-30 15:02:23] Socket 1: sent new DATA seq=20
+[2026-08-30 15:02:23] Socket 0: delivered DATA seq=11 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:23] Socket 0: delivered DATA seq=12 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=11, rwnd=9
+[2026-08-30 15:02:23] Socket 0: delivered DATA seq=13 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=12, rwnd=8
+[2026-08-30 15:02:23] Socket 0: delivered DATA seq=14 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=13, rwnd=7
+[2026-08-30 15:02:23] Socket 0: delivered DATA seq=15 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=14, rwnd=6
+[2026-08-30 15:02:23] Socket 0: delivered DATA seq=16 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=15, rwnd=5
+[2026-08-30 15:02:23] Socket 0: delivered DATA seq=17 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=16, rwnd=4
+[2026-08-30 15:02:23] Socket 0: delivered DATA seq=18 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=17, rwnd=3
+[2026-08-30 15:02:23] Socket 0: delivered DATA seq=19 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=18, rwnd=2
+[2026-08-30 15:02:23] Socket 0: delivered DATA seq=20 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=19, rwnd=1
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=20, rwnd=0
+[2026-08-30 15:02:23] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:23] Socket 1: received ACK up to seq=20, rwnd=10
+[2026-08-30 15:02:24] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:24] Socket 1: received ACK up to seq=20, rwnd=10
+[2026-08-30 15:02:25] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:25] Socket 1: received ACK up to seq=20, rwnd=10
+[2026-08-30 15:02:26] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:26] Socket 1: received ACK up to seq=20, rwnd=10
+[2026-08-30 15:02:26] Socket 1: sent new DATA seq=21
+[2026-08-30 15:02:26] Socket 1: sent new DATA seq=22
+[2026-08-30 15:02:26] Socket 1: sent new DATA seq=23
+[2026-08-30 15:02:26] Socket 1: sent new DATA seq=24
+[2026-08-30 15:02:26] Socket 1: sent new DATA seq=25
+[2026-08-30 15:02:26] Socket 1: sent new DATA seq=26
+[2026-08-30 15:02:26] Socket 1: sent new DATA seq=27
+[2026-08-30 15:02:26] Socket 1: sent new DATA seq=28
+[2026-08-30 15:02:26] Socket 1: sent new DATA seq=29
+[2026-08-30 15:02:26] Socket 1: sent new DATA seq=30
+[2026-08-30 15:02:26] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:26] Socket 0: buffered out-of-order DATA seq=22 (expected 21), no ACK sent
+[2026-08-30 15:02:26] Socket 0: buffered out-of-order DATA seq=23 (expected 21), no ACK sent
+[2026-08-30 15:02:26] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:26] Socket 0: buffered out-of-order DATA seq=25 (expected 21), no ACK sent
+[2026-08-30 15:02:26] Socket 0: buffered out-of-order DATA seq=26 (expected 21), no ACK sent
+[2026-08-30 15:02:26] Socket 0: buffered out-of-order DATA seq=27 (expected 21), no ACK sent
+[2026-08-30 15:02:26] Socket 0: buffered out-of-order DATA seq=28 (expected 21), no ACK sent
+[2026-08-30 15:02:26] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:26] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:27] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:27] Socket 1: received ACK up to seq=20, rwnd=10
+[2026-08-30 15:02:28] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:28] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:29] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:29] Socket 1: received ACK up to seq=20, rwnd=10
+[2026-08-30 15:02:30] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:30] Socket 1: received ACK up to seq=20, rwnd=10
+[2026-08-30 15:02:31] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:31] Socket 1: received ACK up to seq=20, rwnd=10
+[2026-08-30 15:02:31] Socket 1: retransmitted 10 message(s) in swnd (timeout)
+[2026-08-30 15:02:31] Socket 0: delivered DATA seq=21 in-order (+2 from ooo buffer), sent ACK
+[2026-08-30 15:02:31] Socket 0: dropped duplicate DATA seq=22, resent ACK for seq=23 (recovers a lost ACK)
+[2026-08-30 15:02:31] Socket 1: received ACK up to seq=23, rwnd=7
+[2026-08-30 15:02:31] Socket 0: dropped duplicate DATA seq=23, resent ACK for seq=23 (recovers a lost ACK)
+[2026-08-30 15:02:31] Socket 1: received ACK up to seq=23, rwnd=7
+[2026-08-30 15:02:31] Socket 0: delivered DATA seq=24 in-order (+4 from ooo buffer), sent ACK
+[2026-08-30 15:02:31] Socket 1: received ACK up to seq=23, rwnd=7
+[2026-08-30 15:02:31] Socket 0: dropped duplicate DATA seq=25, resent ACK for seq=28 (recovers a lost ACK)
+[2026-08-30 15:02:31] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:31] Socket 0: dropped duplicate DATA seq=26, resent ACK for seq=28 (recovers a lost ACK)
+[2026-08-30 15:02:31] Socket 1: received ACK up to seq=28, rwnd=2
+[2026-08-30 15:02:31] Socket 0: dropped duplicate DATA seq=27, resent ACK for seq=28 (recovers a lost ACK)
+[2026-08-30 15:02:31] Socket 1: received ACK up to seq=28, rwnd=2
+[2026-08-30 15:02:31] Socket 0: dropped duplicate DATA seq=28, resent ACK for seq=28 (recovers a lost ACK)
+[2026-08-30 15:02:31] Socket 1: received ACK up to seq=28, rwnd=2
+[2026-08-30 15:02:31] Socket 0: delivered DATA seq=29 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:31] Socket 1: received ACK up to seq=28, rwnd=2
+[2026-08-30 15:02:31] Socket 0: delivered DATA seq=30 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:31] Socket 1: received ACK up to seq=29, rwnd=1
+[2026-08-30 15:02:31] Socket 1: received ACK up to seq=30, rwnd=0
+[2026-08-30 15:02:31] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:31] Socket 1: received ACK up to seq=30, rwnd=10
+[2026-08-30 15:02:32] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:32] Socket 1: received ACK up to seq=30, rwnd=10
+[2026-08-30 15:02:33] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=30, rwnd=10
+[2026-08-30 15:02:33] Socket 1: sent new DATA seq=31
+[2026-08-30 15:02:33] Socket 1: sent new DATA seq=32
+[2026-08-30 15:02:33] Socket 1: sent new DATA seq=33
+[2026-08-30 15:02:33] Socket 1: sent new DATA seq=34
+[2026-08-30 15:02:33] Socket 1: sent new DATA seq=35
+[2026-08-30 15:02:33] Socket 1: sent new DATA seq=36
+[2026-08-30 15:02:33] Socket 1: sent new DATA seq=37
+[2026-08-30 15:02:33] Socket 1: sent new DATA seq=38
+[2026-08-30 15:02:33] Socket 1: sent new DATA seq=39
+[2026-08-30 15:02:33] Socket 1: sent new DATA seq=40
+[2026-08-30 15:02:33] Socket 0: delivered DATA seq=31 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:33] Socket 0: delivered DATA seq=32 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=31, rwnd=9
+[2026-08-30 15:02:33] Socket 0: delivered DATA seq=33 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=32, rwnd=8
+[2026-08-30 15:02:33] Socket 0: delivered DATA seq=34 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=33, rwnd=7
+[2026-08-30 15:02:33] Socket 0: delivered DATA seq=35 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=34, rwnd=6
+[2026-08-30 15:02:33] Socket 0: delivered DATA seq=36 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=35, rwnd=5
+[2026-08-30 15:02:33] Socket 0: delivered DATA seq=37 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=36, rwnd=4
+[2026-08-30 15:02:33] Socket 0: delivered DATA seq=38 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=37, rwnd=3
+[2026-08-30 15:02:33] Socket 0: delivered DATA seq=39 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=38, rwnd=2
+[2026-08-30 15:02:33] Socket 0: delivered DATA seq=40 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=39, rwnd=1
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=40, rwnd=0
+[2026-08-30 15:02:33] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:33] Socket 1: received ACK up to seq=40, rwnd=10
+[2026-08-30 15:02:34] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:34] Socket 1: received ACK up to seq=40, rwnd=10
+[2026-08-30 15:02:35] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:35] Socket 1: received ACK up to seq=40, rwnd=10
+[2026-08-30 15:02:36] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=40, rwnd=10
+[2026-08-30 15:02:36] Socket 1: sent new DATA seq=41
+[2026-08-30 15:02:36] Socket 1: sent new DATA seq=42
+[2026-08-30 15:02:36] Socket 1: sent new DATA seq=43
+[2026-08-30 15:02:36] Socket 1: sent new DATA seq=44
+[2026-08-30 15:02:36] Socket 1: sent new DATA seq=45
+[2026-08-30 15:02:36] Socket 1: sent new DATA seq=46
+[2026-08-30 15:02:36] Socket 1: sent new DATA seq=47
+[2026-08-30 15:02:36] Socket 1: sent new DATA seq=48
+[2026-08-30 15:02:36] Socket 1: sent new DATA seq=49
+[2026-08-30 15:02:36] Socket 1: sent new DATA seq=50
+[2026-08-30 15:02:36] Socket 0: delivered DATA seq=41 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:36] Socket 0: delivered DATA seq=42 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=41, rwnd=9
+[2026-08-30 15:02:36] Socket 0: delivered DATA seq=43 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=42, rwnd=8
+[2026-08-30 15:02:36] Socket 0: delivered DATA seq=44 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=43, rwnd=7
+[2026-08-30 15:02:36] Socket 0: delivered DATA seq=45 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=44, rwnd=6
+[2026-08-30 15:02:36] Socket 0: delivered DATA seq=46 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=45, rwnd=5
+[2026-08-30 15:02:36] Socket 0: delivered DATA seq=47 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=46, rwnd=4
+[2026-08-30 15:02:36] Socket 0: delivered DATA seq=48 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=47, rwnd=3
+[2026-08-30 15:02:36] Socket 0: delivered DATA seq=49 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=48, rwnd=2
+[2026-08-30 15:02:36] Socket 0: delivered DATA seq=50 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=49, rwnd=1
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=50, rwnd=0
+[2026-08-30 15:02:36] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:36] Socket 1: received ACK up to seq=50, rwnd=10
+[2026-08-30 15:02:37] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:37] Socket 1: received ACK up to seq=50, rwnd=10
+[2026-08-30 15:02:38] Socket 0: nospace still set, sent recovery duplicate ACK (rwnd=10)
+[2026-08-30 15:02:38] Socket 1: received ACK up to seq=50, rwnd=10
+[2026-08-30 15:02:38] Socket 1: sent new DATA seq=51
+[2026-08-30 15:02:38] Socket 1: sent new DATA seq=52
+[2026-08-30 15:02:38] Socket 1: sent new DATA seq=53
+[2026-08-30 15:02:38] Socket 1: sent new DATA seq=54
+[2026-08-30 15:02:38] Socket 1: sent new DATA seq=55
+[2026-08-30 15:02:38] Socket 1: sent new DATA seq=56
+[2026-08-30 15:02:38] Socket 1: sent new DATA seq=57
+[2026-08-30 15:02:38] Socket 1: sent new DATA seq=58
+[2026-08-30 15:02:38] Socket 1: sent new DATA seq=59
+[2026-08-30 15:02:38] Socket 1: sent new DATA seq=60
+[2026-08-30 15:02:38] Socket 0: delivered DATA seq=51 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:38] Socket 0: delivered DATA seq=52 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:38] Socket 1: received ACK up to seq=51, rwnd=9
+[2026-08-30 15:02:38] Socket 0: delivered DATA seq=53 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:38] Socket 1: received ACK up to seq=52, rwnd=8
+[2026-08-30 15:02:38] Socket 0: delivered DATA seq=54 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:38] Socket 1: received ACK up to seq=53, rwnd=7
+[2026-08-30 15:02:38] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:38] Socket 1: received ACK up to seq=54, rwnd=6
+[2026-08-30 15:02:38] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:38] Socket 0: buffered out-of-order DATA seq=57 (expected 55), no ACK sent
+[2026-08-30 15:02:38] Socket 0: buffered out-of-order DATA seq=58 (expected 55), no ACK sent
+[2026-08-30 15:02:38] Socket 0: buffered out-of-order DATA seq=59 (expected 55), no ACK sent
+[2026-08-30 15:02:38] Socket 0: buffered out-of-order DATA seq=60 (expected 55), no ACK sent
+[2026-08-30 15:02:43] Socket 1: retransmitted 6 message(s) in swnd (timeout)
+[2026-08-30 15:02:43] Socket 0: delivered DATA seq=55 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:43] Socket 0: delivered DATA seq=56 in-order (+4 from ooo buffer), sent ACK
+[2026-08-30 15:02:43] Socket 1: received ACK up to seq=55, rwnd=9
+[2026-08-30 15:02:43] Socket 0: dropped duplicate DATA seq=57, resent ACK for seq=60 (recovers a lost ACK)
+[2026-08-30 15:02:43] Socket 1: received ACK up to seq=60, rwnd=4
+[2026-08-30 15:02:43] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:43] Socket 1: received ACK up to seq=60, rwnd=4
+[2026-08-30 15:02:43] Socket 0: dropped duplicate DATA seq=59, resent ACK for seq=60 (recovers a lost ACK)
+[2026-08-30 15:02:43] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:43] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:46] Socket 1: sent new DATA seq=61
+[2026-08-30 15:02:46] Socket 1: sent new DATA seq=62
+[2026-08-30 15:02:46] Socket 1: sent new DATA seq=63
+[2026-08-30 15:02:46] Socket 1: sent new DATA seq=64
+[2026-08-30 15:02:46] Socket 0: delivered DATA seq=61 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:46] Socket 0: delivered DATA seq=62 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:46] Socket 1: received ACK up to seq=61, rwnd=9
+[2026-08-30 15:02:46] Socket 0: delivered DATA seq=63 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:46] Socket 1: received ACK up to seq=62, rwnd=8
+[2026-08-30 15:02:46] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:46] Socket 1: received ACK up to seq=63, rwnd=7
+[2026-08-30 15:02:48] Socket 1: sent new DATA seq=65
+[2026-08-30 15:02:48] Socket 1: sent new DATA seq=66
+[2026-08-30 15:02:48] Socket 1: sent new DATA seq=67
+[2026-08-30 15:02:48] Socket 1: sent new DATA seq=68
+[2026-08-30 15:02:48] Socket 1: sent new DATA seq=69
+[2026-08-30 15:02:48] Socket 1: sent new DATA seq=70
+[2026-08-30 15:02:48] Socket 0: buffered out-of-order DATA seq=65 (expected 64), no ACK sent
+[2026-08-30 15:02:48] Socket 0: buffered out-of-order DATA seq=66 (expected 64), no ACK sent
+[2026-08-30 15:02:48] Socket 0: buffered out-of-order DATA seq=67 (expected 64), no ACK sent
+[2026-08-30 15:02:48] Socket 0: buffered out-of-order DATA seq=68 (expected 64), no ACK sent
+[2026-08-30 15:02:48] Socket 0: buffered out-of-order DATA seq=69 (expected 64), no ACK sent
+[2026-08-30 15:02:48] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:51] Socket 1: retransmitted 7 message(s) in swnd (timeout)
+[2026-08-30 15:02:51] Socket 0: delivered DATA seq=64 in-order (+5 from ooo buffer), sent ACK
+[2026-08-30 15:02:51] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:51] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:51] Socket 0: dropped duplicate DATA seq=66, resent ACK for seq=69 (recovers a lost ACK)
+[2026-08-30 15:02:51] Socket 0: dropped duplicate DATA seq=67, resent ACK for seq=69 (recovers a lost ACK)
+[2026-08-30 15:02:51] Socket 1: received ACK up to seq=69, rwnd=4
+[2026-08-30 15:02:51] Socket 0: dropped duplicate DATA seq=68, resent ACK for seq=69 (recovers a lost ACK)
+[2026-08-30 15:02:51] Socket 1: received ACK up to seq=69, rwnd=4
+[2026-08-30 15:02:51] Socket 0: dropped duplicate DATA seq=69, resent ACK for seq=69 (recovers a lost ACK)
+[2026-08-30 15:02:51] Socket 1: received ACK up to seq=69, rwnd=4
+[2026-08-30 15:02:51] Socket 0: delivered DATA seq=70 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:51] Socket 1: received ACK up to seq=69, rwnd=4
+[2026-08-30 15:02:51] Socket 1: received ACK up to seq=70, rwnd=3
+[2026-08-30 15:02:53] Socket 1: sent new DATA seq=71
+[2026-08-30 15:02:53] Socket 1: sent new DATA seq=72
+[2026-08-30 15:02:53] Socket 1: sent new DATA seq=73
+[2026-08-30 15:02:53] Socket 0: delivered DATA seq=71 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:53] Socket 0: delivered DATA seq=72 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:53] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:53] Socket 0: delivered DATA seq=73 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:53] Socket 1: received ACK up to seq=72, rwnd=8
+[2026-08-30 15:02:53] Socket 1: received ACK up to seq=73, rwnd=7
+[2026-08-30 15:02:56] Socket 1: sent new DATA seq=74
+[2026-08-30 15:02:56] Socket 1: sent new DATA seq=75
+[2026-08-30 15:02:56] Socket 1: sent new DATA seq=76
+[2026-08-30 15:02:56] Socket 1: sent new DATA seq=77
+[2026-08-30 15:02:56] Socket 1: sent new DATA seq=78
+[2026-08-30 15:02:56] Socket 1: sent new DATA seq=79
+[2026-08-30 15:02:56] Socket 1: sent new DATA seq=80
+[2026-08-30 15:02:56] Socket 0: delivered DATA seq=74 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:56] Socket 0: delivered DATA seq=75 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:56] Socket 1: received ACK up to seq=74, rwnd=9
+[2026-08-30 15:02:56] Socket 0: delivered DATA seq=76 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:02:56] Socket 1: received ACK up to seq=75, rwnd=8
+[2026-08-30 15:02:56] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:02:56] Socket 1: received ACK up to seq=76, rwnd=7
+[2026-08-30 15:02:56] Socket 0: buffered out-of-order DATA seq=78 (expected 77), no ACK sent
+[2026-08-30 15:02:56] Socket 0: buffered out-of-order DATA seq=79 (expected 77), no ACK sent
+[2026-08-30 15:02:56] Socket 0: buffered out-of-order DATA seq=80 (expected 77), no ACK sent
+[2026-08-30 15:02:58] Socket 1: sent new DATA seq=81
+[2026-08-30 15:02:58] Socket 1: sent new DATA seq=82
+[2026-08-30 15:02:58] Socket 1: sent new DATA seq=83
+[2026-08-30 15:02:58] Socket 0: buffered out-of-order DATA seq=81 (expected 77), no ACK sent
+[2026-08-30 15:02:58] Socket 0: buffered out-of-order DATA seq=82 (expected 77), no ACK sent
+[2026-08-30 15:02:58] Socket 0: buffered out-of-order DATA seq=83 (expected 77), no ACK sent
+[2026-08-30 15:03:01] Socket 1: retransmitted 7 message(s) in swnd (timeout)
+[2026-08-30 15:03:01] Socket 0: delivered DATA seq=77 in-order (+6 from ooo buffer), sent ACK
+[2026-08-30 15:03:01] Socket 0: dropped duplicate DATA seq=78, resent ACK for seq=83 (recovers a lost ACK)
+[2026-08-30 15:03:01] Socket 1: received ACK up to seq=83, rwnd=3
+[2026-08-30 15:03:01] Socket 0: dropped duplicate DATA seq=79, resent ACK for seq=83 (recovers a lost ACK)
+[2026-08-30 15:03:01] Socket 1: received ACK up to seq=83, rwnd=3
+[2026-08-30 15:03:01] Socket 0: dropped duplicate DATA seq=80, resent ACK for seq=83 (recovers a lost ACK)
+[2026-08-30 15:03:01] Socket 1: received ACK up to seq=83, rwnd=3
+[2026-08-30 15:03:01] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:01] Socket 1: received ACK up to seq=83, rwnd=3
+[2026-08-30 15:03:01] Socket 0: dropped duplicate DATA seq=82, resent ACK for seq=83 (recovers a lost ACK)
+[2026-08-30 15:03:01] Socket 0: dropped duplicate DATA seq=83, resent ACK for seq=83 (recovers a lost ACK)
+[2026-08-30 15:03:01] Socket 1: received ACK up to seq=83, rwnd=3
+[2026-08-30 15:03:01] Socket 1: received ACK up to seq=83, rwnd=3
+[2026-08-30 15:03:03] Socket 1: sent new DATA seq=84
+[2026-08-30 15:03:03] Socket 1: sent new DATA seq=85
+[2026-08-30 15:03:03] Socket 1: sent new DATA seq=86
+[2026-08-30 15:03:03] Socket 0: delivered DATA seq=84 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:03] Socket 0: delivered DATA seq=85 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:03] Socket 1: received ACK up to seq=84, rwnd=9
+[2026-08-30 15:03:03] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:03] Socket 1: received ACK up to seq=85, rwnd=8
+[2026-08-30 15:03:06] Socket 1: sent new DATA seq=87
+[2026-08-30 15:03:06] Socket 1: sent new DATA seq=88
+[2026-08-30 15:03:06] Socket 1: sent new DATA seq=89
+[2026-08-30 15:03:06] Socket 1: sent new DATA seq=90
+[2026-08-30 15:03:06] Socket 1: sent new DATA seq=91
+[2026-08-30 15:03:06] Socket 1: sent new DATA seq=92
+[2026-08-30 15:03:06] Socket 1: sent new DATA seq=93
+[2026-08-30 15:03:06] Socket 0: buffered out-of-order DATA seq=87 (expected 86), no ACK sent
+[2026-08-30 15:03:06] Socket 0: buffered out-of-order DATA seq=88 (expected 86), no ACK sent
+[2026-08-30 15:03:06] Socket 0: buffered out-of-order DATA seq=89 (expected 86), no ACK sent
+[2026-08-30 15:03:06] Socket 0: buffered out-of-order DATA seq=90 (expected 86), no ACK sent
+[2026-08-30 15:03:06] Socket 0: buffered out-of-order DATA seq=91 (expected 86), no ACK sent
+[2026-08-30 15:03:06] Socket 0: buffered out-of-order DATA seq=92 (expected 86), no ACK sent
+[2026-08-30 15:03:06] Socket 0: buffered out-of-order DATA seq=93 (expected 86), no ACK sent
+[2026-08-30 15:03:08] Socket 1: retransmitted 8 message(s) in swnd (timeout)
+[2026-08-30 15:03:08] Socket 0: delivered DATA seq=86 in-order (+7 from ooo buffer), sent ACK
+[2026-08-30 15:03:08] Socket 0: dropped duplicate DATA seq=87, resent ACK for seq=93 (recovers a lost ACK)
+[2026-08-30 15:03:08] Socket 1: received ACK up to seq=93, rwnd=2
+[2026-08-30 15:03:08] Socket 0: dropped duplicate DATA seq=88, resent ACK for seq=93 (recovers a lost ACK)
+[2026-08-30 15:03:08] Socket 1: received ACK up to seq=93, rwnd=2
+[2026-08-30 15:03:08] Socket 0: dropped duplicate DATA seq=89, resent ACK for seq=93 (recovers a lost ACK)
+[2026-08-30 15:03:08] Socket 1: received ACK up to seq=93, rwnd=2
+[2026-08-30 15:03:08] Socket 0: dropped duplicate DATA seq=90, resent ACK for seq=93 (recovers a lost ACK)
+[2026-08-30 15:03:08] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:08] Socket 0: dropped duplicate DATA seq=91, resent ACK for seq=93 (recovers a lost ACK)
+[2026-08-30 15:03:08] Socket 1: received ACK up to seq=93, rwnd=2
+[2026-08-30 15:03:08] Socket 0: dropped duplicate DATA seq=92, resent ACK for seq=93 (recovers a lost ACK)
+[2026-08-30 15:03:08] Socket 1: received ACK up to seq=93, rwnd=2
+[2026-08-30 15:03:08] Socket 0: dropped duplicate DATA seq=93, resent ACK for seq=93 (recovers a lost ACK)
+[2026-08-30 15:03:08] Socket 1: received ACK up to seq=93, rwnd=2
+[2026-08-30 15:03:08] Socket 1: received ACK up to seq=93, rwnd=2
+[2026-08-30 15:03:11] Socket 1: sent new DATA seq=94
+[2026-08-30 15:03:11] Socket 1: sent new DATA seq=95
+[2026-08-30 15:03:11] Socket 0: delivered DATA seq=94 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:11] Socket 0: delivered DATA seq=95 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:11] Socket 1: received ACK up to seq=94, rwnd=9
+[2026-08-30 15:03:11] Socket 1: received ACK up to seq=95, rwnd=8
+[2026-08-30 15:03:13] Socket 1: sent new DATA seq=96
+[2026-08-30 15:03:13] Socket 1: sent new DATA seq=97
+[2026-08-30 15:03:13] Socket 1: sent new DATA seq=98
+[2026-08-30 15:03:13] Socket 1: sent new DATA seq=99
+[2026-08-30 15:03:13] Socket 1: sent new DATA seq=100
+[2026-08-30 15:03:13] Socket 1: sent new DATA seq=101
+[2026-08-30 15:03:13] Socket 1: sent new DATA seq=102
+[2026-08-30 15:03:13] Socket 1: sent new DATA seq=103
+[2026-08-30 15:03:13] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:13] Socket 0: buffered out-of-order DATA seq=97 (expected 96), no ACK sent
+[2026-08-30 15:03:13] Socket 0: buffered out-of-order DATA seq=98 (expected 96), no ACK sent
+[2026-08-30 15:03:13] Socket 0: buffered out-of-order DATA seq=99 (expected 96), no ACK sent
+[2026-08-30 15:03:13] Socket 0: buffered out-of-order DATA seq=100 (expected 96), no ACK sent
+[2026-08-30 15:03:13] Socket 0: buffered out-of-order DATA seq=101 (expected 96), no ACK sent
+[2026-08-30 15:03:13] Socket 0: buffered out-of-order DATA seq=102 (expected 96), no ACK sent
+[2026-08-30 15:03:13] Socket 0: buffered out-of-order DATA seq=103 (expected 96), no ACK sent
+[2026-08-30 15:03:18] Socket 1: retransmitted 8 message(s) in swnd (timeout)
+[2026-08-30 15:03:18] Socket 0: delivered DATA seq=96 in-order (+7 from ooo buffer), sent ACK
+[2026-08-30 15:03:18] Socket 0: dropped duplicate DATA seq=97, resent ACK for seq=103 (recovers a lost ACK)
+[2026-08-30 15:03:18] Socket 1: received ACK up to seq=103, rwnd=2
+[2026-08-30 15:03:18] Socket 0: dropped duplicate DATA seq=98, resent ACK for seq=103 (recovers a lost ACK)
+[2026-08-30 15:03:18] Socket 1: received ACK up to seq=103, rwnd=2
+[2026-08-30 15:03:18] Socket 0: dropped duplicate DATA seq=99, resent ACK for seq=103 (recovers a lost ACK)
+[2026-08-30 15:03:18] Socket 1: received ACK up to seq=103, rwnd=2
+[2026-08-30 15:03:18] Socket 0: dropped duplicate DATA seq=100, resent ACK for seq=103 (recovers a lost ACK)
+[2026-08-30 15:03:18] Socket 1: received ACK up to seq=103, rwnd=2
+[2026-08-30 15:03:18] Socket 0: dropped duplicate DATA seq=101, resent ACK for seq=103 (recovers a lost ACK)
+[2026-08-30 15:03:18] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:18] Socket 0: dropped duplicate DATA seq=102, resent ACK for seq=103 (recovers a lost ACK)
+[2026-08-30 15:03:18] Socket 1: received ACK up to seq=103, rwnd=2
+[2026-08-30 15:03:18] Socket 0: dropped duplicate DATA seq=103, resent ACK for seq=103 (recovers a lost ACK)
+[2026-08-30 15:03:18] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:18] Socket 1: received ACK up to seq=103, rwnd=2
+[2026-08-30 15:03:21] Socket 1: sent new DATA seq=104
+[2026-08-30 15:03:21] Socket 1: sent new DATA seq=105
+[2026-08-30 15:03:21] Socket 0: delivered DATA seq=104 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:21] Socket 0: delivered DATA seq=105 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:21] Socket 1: received ACK up to seq=104, rwnd=9
+[2026-08-30 15:03:21] Socket 1: received ACK up to seq=105, rwnd=8
+[2026-08-30 15:03:23] Socket 1: sent new DATA seq=106
+[2026-08-30 15:03:23] Socket 1: sent new DATA seq=107
+[2026-08-30 15:03:23] Socket 1: sent new DATA seq=108
+[2026-08-30 15:03:23] Socket 1: sent new DATA seq=109
+[2026-08-30 15:03:23] Socket 1: sent new DATA seq=110
+[2026-08-30 15:03:23] Socket 1: sent new DATA seq=111
+[2026-08-30 15:03:23] Socket 1: sent new DATA seq=112
+[2026-08-30 15:03:23] Socket 1: sent new DATA seq=113
+[2026-08-30 15:03:23] Socket 0: delivered DATA seq=106 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:23] Socket 0: delivered DATA seq=107 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:23] Socket 1: received ACK up to seq=106, rwnd=9
+[2026-08-30 15:03:23] Socket 0: delivered DATA seq=108 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:23] Socket 1: received ACK up to seq=107, rwnd=8
+[2026-08-30 15:03:23] Socket 0: delivered DATA seq=109 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:23] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:23] Socket 0: delivered DATA seq=110 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:23] Socket 1: received ACK up to seq=109, rwnd=6
+[2026-08-30 15:03:23] Socket 0: delivered DATA seq=111 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:23] Socket 1: received ACK up to seq=110, rwnd=5
+[2026-08-30 15:03:23] Socket 0: delivered DATA seq=112 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:23] Socket 1: received ACK up to seq=111, rwnd=4
+[2026-08-30 15:03:23] Socket 0: delivered DATA seq=113 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:23] Socket 1: received ACK up to seq=112, rwnd=3
+[2026-08-30 15:03:23] Socket 1: received ACK up to seq=113, rwnd=2
+[2026-08-30 15:03:26] Socket 1: sent new DATA seq=114
+[2026-08-30 15:03:26] Socket 1: sent new DATA seq=115
+[2026-08-30 15:03:26] Socket 0: delivered DATA seq=114 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:26] Socket 0: delivered DATA seq=115 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:26] Socket 1: received ACK up to seq=114, rwnd=9
+[2026-08-30 15:03:26] Socket 1: received ACK up to seq=115, rwnd=8
+[2026-08-30 15:03:28] Socket 1: sent new DATA seq=116
+[2026-08-30 15:03:28] Socket 1: sent new DATA seq=117
+[2026-08-30 15:03:28] Socket 1: sent new DATA seq=118
+[2026-08-30 15:03:28] Socket 1: sent new DATA seq=119
+[2026-08-30 15:03:28] Socket 1: sent new DATA seq=120
+[2026-08-30 15:03:28] Socket 1: sent new DATA seq=121
+[2026-08-30 15:03:28] Socket 1: sent new DATA seq=122
+[2026-08-30 15:03:28] Socket 1: sent new DATA seq=123
+[2026-08-30 15:03:28] Socket 0: delivered DATA seq=116 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:28] Socket 0: delivered DATA seq=117 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:28] Socket 1: received ACK up to seq=116, rwnd=9
+[2026-08-30 15:03:28] Socket 0: delivered DATA seq=118 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:28] Socket 1: received ACK up to seq=117, rwnd=8
+[2026-08-30 15:03:28] Socket 0: delivered DATA seq=119 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:28] Socket 1: received ACK up to seq=118, rwnd=7
+[2026-08-30 15:03:28] Socket 0: delivered DATA seq=120 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:28] Socket 1: received ACK up to seq=119, rwnd=6
+[2026-08-30 15:03:28] Socket 0: delivered DATA seq=121 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:28] Socket 1: received ACK up to seq=120, rwnd=5
+[2026-08-30 15:03:28] Socket 0: delivered DATA seq=122 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:28] Socket 1: received ACK up to seq=121, rwnd=4
+[2026-08-30 15:03:28] Socket 0: delivered DATA seq=123 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:28] Socket 1: received ACK up to seq=122, rwnd=3
+[2026-08-30 15:03:28] Socket 1: received ACK up to seq=123, rwnd=2
+[2026-08-30 15:03:31] Socket 1: sent new DATA seq=124
+[2026-08-30 15:03:31] Socket 1: sent new DATA seq=125
+[2026-08-30 15:03:31] Socket 0: delivered DATA seq=124 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:31] Socket 0: delivered DATA seq=125 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:31] Socket 1: received ACK up to seq=124, rwnd=9
+[2026-08-30 15:03:31] Socket 1: received ACK up to seq=125, rwnd=8
+[2026-08-30 15:03:33] Socket 1: sent new DATA seq=126
+[2026-08-30 15:03:33] Socket 1: sent new DATA seq=127
+[2026-08-30 15:03:33] Socket 1: sent new DATA seq=128
+[2026-08-30 15:03:33] Socket 1: sent new DATA seq=129
+[2026-08-30 15:03:33] Socket 1: sent new DATA seq=130
+[2026-08-30 15:03:33] Socket 1: sent new DATA seq=131
+[2026-08-30 15:03:33] Socket 1: sent new DATA seq=132
+[2026-08-30 15:03:33] Socket 1: sent new DATA seq=133
+[2026-08-30 15:03:33] Socket 0: delivered DATA seq=126 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:33] Socket 0: delivered DATA seq=127 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:33] Socket 1: received ACK up to seq=126, rwnd=9
+[2026-08-30 15:03:33] Socket 0: delivered DATA seq=128 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:33] Socket 1: received ACK up to seq=127, rwnd=8
+[2026-08-30 15:03:33] Socket 0: delivered DATA seq=129 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:33] Socket 1: received ACK up to seq=128, rwnd=7
+[2026-08-30 15:03:33] Socket 0: delivered DATA seq=130 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:33] Socket 1: received ACK up to seq=129, rwnd=6
+[2026-08-30 15:03:33] Socket 0: delivered DATA seq=131 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:33] Socket 1: received ACK up to seq=130, rwnd=5
+[2026-08-30 15:03:33] Socket 0: delivered DATA seq=132 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:33] Socket 1: received ACK up to seq=131, rwnd=4
+[2026-08-30 15:03:33] Socket 0: delivered DATA seq=133 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:33] Socket 1: received ACK up to seq=132, rwnd=3
+[2026-08-30 15:03:33] Socket 1: received ACK up to seq=133, rwnd=2
+[2026-08-30 15:03:36] Socket 1: sent new DATA seq=134
+[2026-08-30 15:03:36] Socket 1: sent new DATA seq=135
+[2026-08-30 15:03:36] Socket 0: delivered DATA seq=134 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:36] Socket 0: delivered DATA seq=135 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:36] Socket 1: received ACK up to seq=134, rwnd=9
+[2026-08-30 15:03:36] Socket 1: received ACK up to seq=135, rwnd=8
+[2026-08-30 15:03:38] Socket 1: sent new DATA seq=136
+[2026-08-30 15:03:38] Socket 1: sent new DATA seq=137
+[2026-08-30 15:03:38] Socket 1: sent new DATA seq=138
+[2026-08-30 15:03:38] Socket 1: sent new DATA seq=139
+[2026-08-30 15:03:38] Socket 1: sent new DATA seq=140
+[2026-08-30 15:03:38] Socket 1: sent new DATA seq=141
+[2026-08-30 15:03:38] Socket 1: sent new DATA seq=142
+[2026-08-30 15:03:38] Socket 1: sent new DATA seq=143
+[2026-08-30 15:03:38] Socket 0: delivered DATA seq=136 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:38] Socket 0: delivered DATA seq=137 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:38] Socket 1: received ACK up to seq=136, rwnd=9
+[2026-08-30 15:03:38] Socket 0: delivered DATA seq=138 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:38] Socket 1: received ACK up to seq=137, rwnd=8
+[2026-08-30 15:03:38] Socket 0: delivered DATA seq=139 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:38] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:38] Socket 0: delivered DATA seq=140 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:38] Socket 1: received ACK up to seq=139, rwnd=6
+[2026-08-30 15:03:38] Socket 0: delivered DATA seq=141 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:38] Socket 1: received ACK up to seq=140, rwnd=5
+[2026-08-30 15:03:38] Socket 0: delivered DATA seq=142 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:38] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:38] Socket 0: delivered DATA seq=143 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:38] Socket 1: received ACK up to seq=142, rwnd=3
+[2026-08-30 15:03:38] Socket 1: received ACK up to seq=143, rwnd=2
+[2026-08-30 15:03:41] Socket 1: sent new DATA seq=144
+[2026-08-30 15:03:41] Socket 1: sent new DATA seq=145
+[2026-08-30 15:03:41] Socket 0: delivered DATA seq=144 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:41] Socket 0: delivered DATA seq=145 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:41] Socket 1: received ACK up to seq=144, rwnd=9
+[2026-08-30 15:03:41] Socket 1: received ACK up to seq=145, rwnd=8
+[2026-08-30 15:03:43] Socket 1: sent new DATA seq=146
+[2026-08-30 15:03:43] Socket 1: sent new DATA seq=147
+[2026-08-30 15:03:43] Socket 1: sent new DATA seq=148
+[2026-08-30 15:03:43] Socket 1: sent new DATA seq=149
+[2026-08-30 15:03:43] Socket 1: sent new DATA seq=150
+[2026-08-30 15:03:43] Socket 1: sent new DATA seq=151
+[2026-08-30 15:03:43] Socket 1: sent new DATA seq=152
+[2026-08-30 15:03:43] Socket 1: sent new DATA seq=153
+[2026-08-30 15:03:43] Socket 0: delivered DATA seq=146 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:43] Socket 0: delivered DATA seq=147 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:43] Socket 1: received ACK up to seq=146, rwnd=9
+[2026-08-30 15:03:43] Socket 0: delivered DATA seq=148 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:43] Socket 1: received ACK up to seq=147, rwnd=8
+[2026-08-30 15:03:43] Socket 0: delivered DATA seq=149 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:43] Socket 1: received ACK up to seq=148, rwnd=7
+[2026-08-30 15:03:43] Socket 0: delivered DATA seq=150 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:43] Socket 1: received ACK up to seq=149, rwnd=6
+[2026-08-30 15:03:43] Socket 0: delivered DATA seq=151 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:43] Socket 1: received ACK up to seq=150, rwnd=5
+[2026-08-30 15:03:43] Socket 0: delivered DATA seq=152 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:43] Socket 1: received ACK up to seq=151, rwnd=4
+[2026-08-30 15:03:43] Socket 0: delivered DATA seq=153 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:43] Socket 1: received ACK up to seq=152, rwnd=3
+[2026-08-30 15:03:43] Socket 1: received ACK up to seq=153, rwnd=2
+[2026-08-30 15:03:46] Socket 1: sent new DATA seq=154
+[2026-08-30 15:03:46] Socket 1: sent new DATA seq=155
+[2026-08-30 15:03:46] Socket 0: delivered DATA seq=154 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:46] Socket 0: delivered DATA seq=155 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:46] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:46] Socket 1: received ACK up to seq=155, rwnd=8
+[2026-08-30 15:03:48] Socket 1: sent new DATA seq=156
+[2026-08-30 15:03:48] Socket 1: sent new DATA seq=157
+[2026-08-30 15:03:48] Socket 1: sent new DATA seq=158
+[2026-08-30 15:03:48] Socket 1: sent new DATA seq=159
+[2026-08-30 15:03:48] Socket 1: sent new DATA seq=160
+[2026-08-30 15:03:48] Socket 1: sent new DATA seq=161
+[2026-08-30 15:03:48] Socket 1: sent new DATA seq=162
+[2026-08-30 15:03:48] Socket 1: sent new DATA seq=163
+[2026-08-30 15:03:48] Socket 0: delivered DATA seq=156 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:48] Socket 0: delivered DATA seq=157 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:48] Socket 1: received ACK up to seq=156, rwnd=9
+[2026-08-30 15:03:48] Socket 0: delivered DATA seq=158 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:03:48] Socket 1: received ACK up to seq=157, rwnd=8
+[2026-08-30 15:03:48] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:48] Socket 1: received ACK up to seq=158, rwnd=7
+[2026-08-30 15:03:48] Socket 0: buffered out-of-order DATA seq=160 (expected 159), no ACK sent
+[2026-08-30 15:03:48] Socket 0: buffered out-of-order DATA seq=161 (expected 159), no ACK sent
+[2026-08-30 15:03:48] Socket 0: buffered out-of-order DATA seq=162 (expected 159), no ACK sent
+[2026-08-30 15:03:48] Socket 0: buffered out-of-order DATA seq=163 (expected 159), no ACK sent
+[2026-08-30 15:03:51] Socket 1: sent new DATA seq=164
+[2026-08-30 15:03:51] Socket 1: sent new DATA seq=165
+[2026-08-30 15:03:51] Socket 0: buffered out-of-order DATA seq=164 (expected 159), no ACK sent
+[2026-08-30 15:03:51] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:53] Socket 1: retransmitted 7 message(s) in swnd (timeout)
+[2026-08-30 15:03:53] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:53] Socket 0: dropped duplicate DATA seq=160
+[2026-08-30 15:03:53] Socket 0: dropped duplicate DATA seq=161
+[2026-08-30 15:03:53] Socket 0: dropped duplicate DATA seq=162
+[2026-08-30 15:03:53] Socket 0: dropped duplicate DATA seq=163
+[2026-08-30 15:03:53] Socket 0: dropped duplicate DATA seq=164
+[2026-08-30 15:03:53] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:58] Socket 1: retransmitted 7 message(s) in swnd (timeout)
+[2026-08-30 15:03:58] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:03:58] Socket 0: dropped duplicate DATA seq=160
+[2026-08-30 15:03:58] Socket 0: dropped duplicate DATA seq=161
+[2026-08-30 15:03:58] Socket 0: dropped duplicate DATA seq=162
+[2026-08-30 15:03:58] Socket 0: dropped duplicate DATA seq=163
+[2026-08-30 15:03:58] Socket 0: dropped duplicate DATA seq=164
+[2026-08-30 15:03:58] Socket 0: buffered out-of-order DATA seq=165 (expected 159), no ACK sent
+[2026-08-30 15:04:03] Socket 1: retransmitted 7 message(s) in swnd (timeout)
+[2026-08-30 15:04:03] Socket 0: delivered DATA seq=159 in-order (+6 from ooo buffer), sent ACK
+[2026-08-30 15:04:03] Socket 0: dropped duplicate DATA seq=160, resent ACK for seq=165 (recovers a lost ACK)
+[2026-08-30 15:04:03] Socket 1: received ACK up to seq=165, rwnd=3
+[2026-08-30 15:04:03] Socket 0: dropped duplicate DATA seq=161, resent ACK for seq=165 (recovers a lost ACK)
+[2026-08-30 15:04:03] Socket 1: received ACK up to seq=165, rwnd=3
+[2026-08-30 15:04:03] Socket 0: dropped duplicate DATA seq=162, resent ACK for seq=165 (recovers a lost ACK)
+[2026-08-30 15:04:03] Socket 1: received ACK up to seq=165, rwnd=3
+[2026-08-30 15:04:03] Socket 0: dropped duplicate DATA seq=163, resent ACK for seq=165 (recovers a lost ACK)
+[2026-08-30 15:04:03] Socket 1: received ACK up to seq=165, rwnd=3
+[2026-08-30 15:04:03] Socket 0: dropped duplicate DATA seq=164, resent ACK for seq=165 (recovers a lost ACK)
+[2026-08-30 15:04:03] Socket 1: received ACK up to seq=165, rwnd=3
+[2026-08-30 15:04:03] Socket 0: dropped duplicate DATA seq=165, resent ACK for seq=165 (recovers a lost ACK)
+[2026-08-30 15:04:03] Socket 1: received ACK up to seq=165, rwnd=3
+[2026-08-30 15:04:03] Socket 1: received ACK up to seq=165, rwnd=3
+[2026-08-30 15:04:06] Socket 1: sent new DATA seq=166
+[2026-08-30 15:04:06] Socket 1: sent new DATA seq=167
+[2026-08-30 15:04:06] Socket 1: sent new DATA seq=168
+[2026-08-30 15:04:06] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:04:06] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:04:06] Socket 0: buffered out-of-order DATA seq=168 (expected 166), no ACK sent
+[2026-08-30 15:04:11] Socket 1: retransmitted 3 message(s) in swnd (timeout)
+[2026-08-30 15:04:11] Socket 0: delivered DATA seq=166 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:11] Socket 0: delivered DATA seq=167 in-order (+1 from ooo buffer), sent ACK
+[2026-08-30 15:04:11] Socket 1: received ACK up to seq=166, rwnd=9
+[2026-08-30 15:04:11] Socket 0: dropped duplicate DATA seq=168, resent ACK for seq=168 (recovers a lost ACK)
+[2026-08-30 15:04:11] Socket 1: received ACK up to seq=168, rwnd=7
+[2026-08-30 15:04:11] Socket 1: received ACK up to seq=168, rwnd=7
+[2026-08-30 15:04:13] Socket 1: sent new DATA seq=169
+[2026-08-30 15:04:13] Socket 1: sent new DATA seq=170
+[2026-08-30 15:04:13] Socket 1: sent new DATA seq=171
+[2026-08-30 15:04:13] Socket 1: sent new DATA seq=172
+[2026-08-30 15:04:13] Socket 1: sent new DATA seq=173
+[2026-08-30 15:04:13] Socket 1: sent new DATA seq=174
+[2026-08-30 15:04:13] Socket 1: sent new DATA seq=175
+[2026-08-30 15:04:13] Socket 0: delivered DATA seq=169 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:13] Socket 0: delivered DATA seq=170 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:13] Socket 1: received ACK up to seq=169, rwnd=9
+[2026-08-30 15:04:13] Socket 0: delivered DATA seq=171 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:13] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:04:13] Socket 0: delivered DATA seq=172 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:13] Socket 1: received ACK up to seq=171, rwnd=7
+[2026-08-30 15:04:13] Socket 0: delivered DATA seq=173 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:13] Socket 1: received ACK up to seq=172, rwnd=6
+[2026-08-30 15:04:13] Socket 0: delivered DATA seq=174 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:13] Socket 1: received ACK up to seq=173, rwnd=5
+[2026-08-30 15:04:13] Socket 0: delivered DATA seq=175 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:13] Socket 1: received ACK up to seq=174, rwnd=4
+[2026-08-30 15:04:13] Socket 1: received ACK up to seq=175, rwnd=3
+[2026-08-30 15:04:16] Socket 1: sent new DATA seq=176
+[2026-08-30 15:04:16] Socket 1: sent new DATA seq=177
+[2026-08-30 15:04:16] Socket 1: sent new DATA seq=178
+[2026-08-30 15:04:16] Socket 0: delivered DATA seq=176 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:16] Socket 0: delivered DATA seq=177 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:16] Socket 1: received ACK up to seq=176, rwnd=9
+[2026-08-30 15:04:16] Socket 0: delivered DATA seq=178 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:16] Socket 1: received ACK up to seq=177, rwnd=8
+[2026-08-30 15:04:16] Socket 1: received ACK up to seq=178, rwnd=7
+[2026-08-30 15:04:18] Socket 1: sent new DATA seq=179
+[2026-08-30 15:04:18] Socket 1: sent new DATA seq=180
+[2026-08-30 15:04:18] Socket 1: sent new DATA seq=181
+[2026-08-30 15:04:18] Socket 1: sent new DATA seq=182
+[2026-08-30 15:04:18] Socket 1: sent new DATA seq=183
+[2026-08-30 15:04:18] Socket 1: sent new DATA seq=184
+[2026-08-30 15:04:18] Socket 1: sent new DATA seq=185
+[2026-08-30 15:04:18] Socket 0: delivered DATA seq=179 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:18] Socket 0: delivered DATA seq=180 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:18] Socket 1: received ACK up to seq=179, rwnd=9
+[2026-08-30 15:04:18] Socket 0: delivered DATA seq=181 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:18] Socket 1: received ACK up to seq=180, rwnd=8
+[2026-08-30 15:04:18] Socket 0: delivered DATA seq=182 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:18] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:04:18] Socket 0: delivered DATA seq=183 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:18] Socket 1: received ACK up to seq=182, rwnd=6
+[2026-08-30 15:04:18] Socket 0: delivered DATA seq=184 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:18] Socket 1: received ACK up to seq=183, rwnd=5
+[2026-08-30 15:04:18] Socket 0: delivered DATA seq=185 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:18] Socket 1: received ACK up to seq=184, rwnd=4
+[2026-08-30 15:04:18] Socket 1: received ACK up to seq=185, rwnd=3
+[2026-08-30 15:04:21] Socket 1: sent new DATA seq=186
+[2026-08-30 15:04:21] Socket 1: sent new DATA seq=187
+[2026-08-30 15:04:21] Socket 1: sent new DATA seq=188
+[2026-08-30 15:04:21] Socket 0: delivered DATA seq=186 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:21] Socket 0: delivered DATA seq=187 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:21] Socket 1: received ACK up to seq=186, rwnd=9
+[2026-08-30 15:04:21] Socket 0: delivered DATA seq=188 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:21] Socket 1: received ACK up to seq=187, rwnd=8
+[2026-08-30 15:04:21] Socket 1: received ACK up to seq=188, rwnd=7
+[2026-08-30 15:04:23] Socket 1: sent new DATA seq=189
+[2026-08-30 15:04:23] Socket 1: sent new DATA seq=190
+[2026-08-30 15:04:23] Socket 1: sent new DATA seq=191
+[2026-08-30 15:04:23] Socket 1: sent new DATA seq=192
+[2026-08-30 15:04:23] Socket 1: sent new DATA seq=193
+[2026-08-30 15:04:23] Socket 1: sent new DATA seq=194
+[2026-08-30 15:04:23] Socket 1: sent new DATA seq=195
+[2026-08-30 15:04:23] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:04:23] Socket 0: buffered out-of-order DATA seq=190 (expected 189), no ACK sent
+[2026-08-30 15:04:23] Socket 0: buffered out-of-order DATA seq=191 (expected 189), no ACK sent
+[2026-08-30 15:04:23] Socket 0: buffered out-of-order DATA seq=192 (expected 189), no ACK sent
+[2026-08-30 15:04:23] Socket 0: buffered out-of-order DATA seq=193 (expected 189), no ACK sent
+[2026-08-30 15:04:23] Socket 0: buffered out-of-order DATA seq=194 (expected 189), no ACK sent
+[2026-08-30 15:04:23] Socket 0: buffered out-of-order DATA seq=195 (expected 189), no ACK sent
+[2026-08-30 15:04:28] Socket 1: retransmitted 7 message(s) in swnd (timeout)
+[2026-08-30 15:04:28] Socket 0: delivered DATA seq=189 in-order (+6 from ooo buffer), sent ACK
+[2026-08-30 15:04:28] Socket 0: dropped duplicate DATA seq=190, resent ACK for seq=195 (recovers a lost ACK)
+[2026-08-30 15:04:28] Socket 1: received ACK up to seq=195, rwnd=3
+[2026-08-30 15:04:28] Socket 0: dropped duplicate DATA seq=191, resent ACK for seq=195 (recovers a lost ACK)
+[2026-08-30 15:04:28] Socket 1: received ACK up to seq=195, rwnd=3
+[2026-08-30 15:04:28] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:04:28] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:04:28] Socket 0: dropped duplicate DATA seq=193, resent ACK for seq=195 (recovers a lost ACK)
+[2026-08-30 15:04:28] Socket 0: dropped duplicate DATA seq=194, resent ACK for seq=195 (recovers a lost ACK)
+[2026-08-30 15:04:28] Socket 1: received ACK up to seq=195, rwnd=3
+[2026-08-30 15:04:28] Socket 0: dropped duplicate DATA seq=195, resent ACK for seq=195 (recovers a lost ACK)
+[2026-08-30 15:04:28] Socket 1: received ACK up to seq=195, rwnd=3
+[2026-08-30 15:04:28] Socket 1: dropMessage() simulated loss of a received packet
+[2026-08-30 15:04:31] Socket 1: sent new DATA seq=196
+[2026-08-30 15:04:31] Socket 1: sent new DATA seq=197
+[2026-08-30 15:04:31] Socket 1: sent new DATA seq=198
+[2026-08-30 15:04:31] Socket 0: dropMessage() simulated loss of a received packet
+[2026-08-30 15:04:31] Socket 0: buffered out-of-order DATA seq=197 (expected 196), no ACK sent
+[2026-08-30 15:04:31] Socket 0: buffered out-of-order DATA seq=198 (expected 196), no ACK sent
+[2026-08-30 15:04:36] Socket 1: retransmitted 3 message(s) in swnd (timeout)
+[2026-08-30 15:04:36] Socket 0: delivered DATA seq=196 in-order (+2 from ooo buffer), sent ACK
+[2026-08-30 15:04:36] Socket 0: dropped duplicate DATA seq=197, resent ACK for seq=198 (recovers a lost ACK)
+[2026-08-30 15:04:36] Socket 1: received ACK up to seq=198, rwnd=7
+[2026-08-30 15:04:36] Socket 0: dropped duplicate DATA seq=198, resent ACK for seq=198 (recovers a lost ACK)
+[2026-08-30 15:04:36] Socket 1: received ACK up to seq=198, rwnd=7
+[2026-08-30 15:04:36] Socket 1: received ACK up to seq=198, rwnd=7
+[2026-08-30 15:04:38] Socket 1: sent new DATA seq=199
+[2026-08-30 15:04:38] Socket 1: sent new DATA seq=200
+[2026-08-30 15:04:38] Socket 0: delivered DATA seq=199 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:38] Socket 0: delivered DATA seq=200 in-order (+0 from ooo buffer), sent ACK
+[2026-08-30 15:04:38] Socket 1: received ACK up to seq=199, rwnd=9
+[2026-08-30 15:04:38] Socket 1: received ACK up to seq=200, rwnd=8
+[2026-08-30 15:04:39] Garbage collector: released socket 1 (explicit k_close)
